@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Our Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" type="image/x-icon" href="logo.png">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+
+  <!--para di makalimut asa: Top-Left Greeting-> WELCOME (username)! -->
+  <span class="top-welcome" id="topWelcome" hidden></span>
+
+  <!--para di makalimut asa: Top-Right Controls ni Login/Logout ug Dark/Light Mode -->
+  <div class="top-controls">
+    <a href="login.html" class="top-auth-btn" id="topAuthBtn">LOGIN</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"/>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+    </button>
+  </div>
+
+  <!--para di makalimut asa: Sticky Navigation Bar -->
+  <nav class="sticky-nav" id="stickyNav" aria-label="Primary Navigation">
+    <a href="#home" class="active">HOME</a>
+    <a href="#artists">ARTISTS INFO</a>
+    <a href="#artworks">ARTWORKS</a>
+    <a href="#commissions">COMMISSIONS</a>
+    <a href="#contact">CONTACTS</a>
+  </nav>
+
+  <!--NOTE: Hero Section -->
+  <header class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-vignette"></div>
+
+    <div class="hero-content">
+      <h3 class="welcome-subtitle" id="welcomeSubtitle">Welcome to</h3>
+      <h1 class="welcome-title gallery-title">OUR GALLERY</h1>
+
+      <div class="divider" aria-hidden="true">
+        <span class="line left"></span>
+        <span class="diamond small"></span>
+        <span class="diamond large"></span>
+        <span class="diamond small"></span>
+        <span class="line right"></span>
+      </div>
+    </div>
+
+    <a href="#artists" class="scroll-cue" aria-label="Scroll to Artists Info">
+      <span>SCROLL</span>
+      <span class="diamond small"></span>
+    </a>
+  </header>
+
+  <main>
+    <!--para di makalimut asa: Artists Info Section -->
+    <section class="section" id="artists">
+      <div class="section-header reveal">
+        <h2>Artists Info</h2>
+        <div class="divider small-divider" aria-hidden="true">
+          <span class="line left"></span>
+          <span class="diamond small"></span>
+          <span class="diamond large"></span>
+          <span class="diamond small"></span>
+          <span class="line right"></span>
+        </div>
+      </div>
+
+      <div class="artists-grid">
+        <article class="artist-card tilt-card reveal">
+          <div class="artist-avatar">
+            <img src="20261119_212823.png" alt="Baldejo, AJ S. Portrait">
+          </div>
+          <div class="artist-details">
+            <span class="artist-role">Character Design &amp; Illustration</span>
+            <h3>Baldejo, AJ S.</h3>
+            <h5>Artist Name: Mimemo</h5>
+            <p>
+              Currently improving art style. Loves playing the violin, and also enjoys photography and videography. Soon to open commissions and collaborations.
+            </p>
+            <p>Applications Used</p>
+            <div class="artist-tags">
+              <span>Ibis Paint</span>
+              <span>Clip Studio Paint</span>
+              <span>Krita</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="artist-card tilt-card reveal">
+          <div class="artist-avatar">
+            <img src="Bars-PFP.jpg" alt="Barcelona, Lester Gerome Portrait">
+          </div>
+          <div class="artist-details">
+            <span class="artist-role">Background Art &amp; Visual Storytelling</span>
+            <h3>Barcelona, Lester Gerome</h3>
+            <h5>Artist Name: Bold</h5>
+            <p>Focuses on improving Digital Art skills, multifandom, Superheroes, and also open to commissions, and collaborations with other artists.</p>
+            <p>Applications Used</p>
+            <div class="artist-tags">
+              <span>Ibis Paint</span>
+              <span>Krita</span>
+              <span>Character Design</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!--para di makalimut asa: Artworks Gallery Section -->
+    <section class="section" id="artworks">
+      <div class="section-header reveal">
+        <h2>Artworks</h2>
+        <div class="divider small-divider" aria-hidden="true">
+          <span class="line left"></span>
+          <span class="diamond small"></span>
+          <span class="diamond large"></span>
+          <span class="diamond small"></span>
+          <span class="line right"></span>
+        </div>
+      </div>
+
+      <div class="gallery-showcase reveal">
+        <button class="gallery-arrow prev" id="prevArtBtn" aria-label="Previous Artwork">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="gallery-viewport" id="galleryViewport">
+          <figure class="art-slide active">
+            <img src="B1.jpg" alt="Nakamura & Hirose fanart by Lester">
+            <figcaption>
+              <span class="art-badge">By Lester</span>
+              <h4>Nakamura &amp; Hirose</h4>
+              <p>A fanart inspired by the anime; Go for it, Nakamura-kun!.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="B2.jpg" alt="Robin artwork by Lester" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By Lester</span>
+              <h4>Robin</h4>
+              <p>With the bisexual flag as background.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="B3.jpg" alt="Cyclops artwork by Lester" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By Lester</span>
+              <h4>Cyclops</h4>
+              <p>With Sentinel rubble background.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="B4.jpg" alt="Parallax x Cyclops fanart by Lester" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By Lester</span>
+              <h4>Parallax x Cyclops</h4>
+              <p>A fanart of the two villains.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="B5.jpg" alt="TimKon DC fanart by Lester" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By Lester</span>
+              <h4>TimKon</h4>
+              <p>A ship art featuring the DC characters; Robin and Superboy.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="B6.jpg" alt="BryEon Resident Evil fanart by Lester" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By Lester</span>
+              <h4>BryEon</h4>
+              <p>A ship art featuring the characters from Resident Evil.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="B7.jpg" alt="First commission by Bold_thedrawer" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By Lester</span>
+              <h4>1st Commission</h4>
+              <p>The very first commission order done by Bold_thedrawer.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="B8.jpg" alt="MTV-style Spider-Man artwork by Lester" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By Lester</span>
+              <h4>Spider-Man</h4>
+              <p>Done in the style of the MTV cartoon.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="B9.jpg" alt="Green Lanterns fanart by Lester" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By Lester</span>
+              <h4>Green Lanterns</h4>
+              <p>A fanart of Hal Jordan and John Stewart from DC Comics.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="B10.jpg" alt="Superman sketch by Lester" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By Lester</span>
+              <h4>Superman</h4>
+              <p>A fanart sketch of David Corenswet's portrayal of the character.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="B11.jpg" alt="Whispering Petals portrait by Lester" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By Lester</span>
+              <h4>SuperGirl</h4>
+              <p>a fanart of the character from the DCU film of the same name.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="B12.png" alt="Sad Spider-Man in the rain by Lester" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By Lester</span>
+              <h4>Sad Spider-Man</h4>
+              <p>A fanart of Spidey in the rain.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="A1.jpg" alt="Character Design practice by AJ" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By AJ</span>
+              <h4>Character Design</h4>
+              <p>Practice on making character design.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="A2.png" alt="Datu fanart from Avatar Seven Havens by AJ" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By AJ</span>
+              <h4>FanArt from: Avatar Seven Havens</h4>
+              <p>This character is Datu from Avatar Seven Havens; he is a soldier/warrior.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="A3.png" alt="Daemin fanart from Avatar Seven Havens by AJ" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By AJ</span>
+              <h4>FanArt from: Avatar Seven Havens</h4>
+              <p>This character is Daemin from Avatar Seven Havens; he is a water bender.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="A4.jpg" alt="Jae fanart from Avatar Seven Havens by AJ" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By AJ</span>
+              <h4>FanArt from: Avatar Seven Havens</h4>
+              <p>This character is Jae from Avatar Seven Havens; he is an air bender.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="A5.jpg" alt="Character Design sketch by AJ" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By AJ</span>
+              <h4>Character Design</h4>
+              <p>This character is one of my practice drawings/sketches.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="A6.jpg" alt="Avi from ArtFight 2026 by AJ" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By AJ</span>
+              <h4>Avi From ArtFight 2026</h4>
+              <p>This character was created for ArtFight 2026. The artist who owns it is named wardrobeghost.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="A7.jpg" alt="Castiel from ArtFight 2026 by AJ" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By AJ</span>
+              <h4>Castiel From ArtFight 2026</h4>
+              <p>This character was created for ArtFight 2026. The artist who owns it is named hotdogman.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="A8.jpg" alt="Wren from ArtFight 2026 by AJ" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By AJ</span>
+              <h4>Wren From ArtFight 2026</h4>
+              <p>This character was created for ArtFight 2026. The artist who owns it is named Orey.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="A9.jpg" alt="Kian from ArtFight 2026 by AJ" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By AJ</span>
+              <h4>Kian From ArtFight 2026</h4>
+              <p>This character was created for ArtFight 2026. The artist who owns it is named Pepshi.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="A10.jpg" alt="Kyrell Eamon original character by AJ" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By AJ</span>
+              <h4>Kyrell Eamon</h4>
+              <p>This is one of my main characters.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="A11.jpg" alt="Leonardo from ArtFight 2026 by AJ" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By AJ</span>
+              <h4>Leonardo From ArtFight 2026</h4>
+              <p>This character was created for ArtFight 2026. The artist who owns it is named MaDiees.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="art-slide">
+            <img src="A12.1.jpg" alt="Ciel from ArtFight 2026 by AJ" loading="lazy">
+            <figcaption>
+              <span class="art-badge">By AJ</span>
+              <h4>Ciel From ArtFight 2026</h4>
+              <p>This character was created for ArtFight 2026. The artist who owns it is named silqo.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <button class="gallery-arrow next" id="nextArtBtn" aria-label="Next Artwork">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="gallery-meta reveal">
+        <span class="gallery-counter" id="galleryCounter">1 / 24</span>
+        <span class="gallery-hint">Use arrows & click artwork to inspect</span>
+      </div>
+    </section>
+
+    <!--NOTE jing: Separate Layer: Commission Sheet Div -->
+    <div class="commission-layer" id="commissions">
+      <section class="section commission-section">
+        <div class="section-header reveal">
+          <h2>Commission Sheet</h2>
+          <div class="divider small-divider" aria-hidden="true">
+            <span class="line left"></span>
+            <span class="diamond small"></span>
+            <span class="diamond large"></span>
+            <span class="diamond small"></span>
+            <span class="line right"></span>
+          </div>
+          <p class="commission-subtitle">Custom digital illustrations, character designs, and visual storytelling tailored to your vision.</p>
+        </div>
+
+        <div class="commission-grid">
+          <!--NOTE jing: Tier 1 -->
+          <article class="commission-card tilt-card reveal">
+            <div class="commission-tier-tag">o</div>
+            <h3>Bust / Icon</h3>
+            <p class="commission-price">&#8369;350 <span>/ $8 USD</span></p>
+            <p class="commission-desc">Shoulder-up stylized portrait with clean lineart, base colors, and soft lighting.</p>
+            <ul class="commission-perks">
+              <li>3000 &times; 3000 px (300 DPI)</li>
+              <li>Simple gradient or solid background</li>
+              <li>2 free minor revisions</li>
+            </ul>
+            <a href="#contact" class="commission-cta">Inquire Now</a>
+          </article>
+
+          <!--para di makalimut asa: Tier 2 (Featured) -->
+          <article class="commission-card featured tilt-card reveal">
+            <div class="commission-tier-tag">o</div>
+            <h3>Half-Body Illustration</h3>
+            <p class="commission-price">&#8369;650 <span>/ $15 USD</span></p>
+            <p class="commission-desc">Waist-up character artwork with expressive posing, detailed shading, and mood lighting.</p>
+            <ul class="commission-perks">
+              <li>Full color &amp; atmospheric rendering</li>
+              <li>Custom lighting / aura effects</li>
+              <li>3 free revisions + WIP updates</li>
+            </ul>
+            <a href="#contact" class="commission-cta">Inquire Now</a>
+          </article>
+
+          <!--NOTE jing: Tier 3 -->
+          <article class="commission-card tilt-card reveal">
+            <div class="commission-tier-tag">o</div>
+            <h3>Full-Body + Scene</h3>
+            <p class="commission-price">&#8369;1,100 <span>/ $25 USD</span></p>
+            <p class="commission-desc">Complete character design or dynamic superhero/OC illustration with scenic background.</p>
+            <ul class="commission-perks">
+              <li>Full character silhouette &amp; costume detail</li>
+              <li>Custom background / storytelling props</li>
+              <li>High-res PNG + transparent version</li>
+            </ul>
+            <a href="#contact" class="commission-cta">Inquire Now</a>
+          </article>
+
+          <article class="commission-card tilt-card reveal">
+            <div class="commission-tier-tag">✔</div>
+            <h3>Will Draw</h3>
+             <ul class="commission-perks">
+              <li>OC art</li>
+              <li>Fanarts</li>
+              <li>Ship Art</li>
+              <li>Fantasy</li>
+              <li>Sci-fi</li>
+            </ul>
+          </article>
+          
+          <article class="commission-card tilt-card reveal">
+            <div class="commission-tier-tag">x</div>
+            <h3>Will NOT Draw</h3>
+             <ul class="commission-perks">
+              <li>Gore</li>
+              <li>Hate art</li>
+              <li>NSFW</li>
+              <li>Mecha</li>
+            </ul>
+          </article>
+          
+          <article class="commission-card tilt-card reveal">
+            <div class="commission-tier-tag">$</div>
+            <h3>Terms of Payment</h3>
+             <ul class="commission-perks">
+              <li>4&ndash;10 Days &bull; 50% Downpayment via GCash / PayPal</li>
+              <li>Full payment is after first sketch</li>
+            </ul>
+          </article>           
+        </div>
+
+
+      </section>
+    </div>
+
+    <!--NOTE jing: Contact Us Section -->
+    <section class="section contact-section" id="contact">
+      <div class="section-header reveal">
+        <h2>Contact Us</h2>
+        <div class="divider small-divider" aria-hidden="true">
+          <span class="line left"></span>
+          <span class="diamond small"></span>
+          <span class="diamond large"></span>
+          <span class="diamond small"></span>
+          <span class="line right"></span>
+        </div>
+      </div>
+
+      <div class="artists-grid">
+        <article class="artist-card tilt-card reveal">
+          <div class="artist-avatar">
+            <img src="20261119_212823.png" alt="Baldejo, AJ S. Portrait">
+          </div>
+          <div class="artist-details">
+            <h3>Commission AJ</h3>
+            <div class="social-links" aria-label="Social Media Links">
+              <a href="https://www.tiktok.com/@mi_meo25?_r=1&_t=ZS-9Bgqx95RroD" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.3a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.7a8.16 8.16 0 0 0 4.76 1.52V6.77a4.85 4.85 0 0 1-1-.08z"/>
+                </svg>
+              </a>
+
+              <a href="https://discord.gg/nyF39ZYy" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Discord">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.32 4.37a19.79 19.79 0 0 0-4.88-1.51.07.07 0 0 0-.08.04c-.21.37-.44.86-.6 1.25a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.61-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.51.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.09 18.05a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.29 1.22-1.99a.08.08 0 0 0-.04-.11 13.11 13.11 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.1.25-.2.37-.3a.08.08 0 0 1 .08-.01c3.92 1.79 8.17 1.79 12.04 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.3a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.83-9.67-3.54-13.65a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.34-.95 2.42-2.15 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.34-.94 2.42-2.15 2.42z"/>
+                </svg>
+              </a>
+
+              <a href="https://www.instagram.com/mi_memoarts?evlk=aXM5czUxYnBhcG5x" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.22-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.15-3.23 1.66-4.77 4.92-4.92 1.27-.06 1.65-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.63-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="artist-card tilt-card reveal">
+          <div class="artist-avatar">
+            <img src="Bars-PFP.jpg" alt="Barcelona, Lester Gerome Portrait">
+          </div>
+          <div class="artist-details">
+            <h3>Commission BARS</h3>
+            <div class="social-links" aria-label="Social Media Links">
+              <a href="https://www.tiktok.com/@bold_thedrawer?_r=1&_t=ZS-9Bh53yQkLif" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.3a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.7a8.16 8.16 0 0 0 4.76 1.52V6.77a4.85 4.85 0 0 1-1-.08z"/>
+                </svg>
+              </a>
+
+              <a href="https://discord.com/users/846639296597065758" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Discord">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.32 4.37a19.79 19.79 0 0 0-4.88-1.51.07.07 0 0 0-.08.04c-.21.37-.44.86-.6 1.25a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.61-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.51.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.09 18.05a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.29 1.22-1.99a.08.08 0 0 0-.04-.11 13.11 13.11 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.1.25-.2.37-.3a.08.08 0 0 1 .08-.01c3.92 1.79 8.17 1.79 12.04 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.3a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.83-9.67-3.54-13.65a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.34-.95 2.42-2.15 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.34-.94 2.42-2.15 2.42z"/>
+                </svg>
+              </a>
+
+              <a href="https://www.instagram.com/bold_thedrawer?knvt=bDF2NWEzb3k3N3Mw" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.22-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.15-3.23 1.66-4.77 4.92-4.92 1.27-.06 1.65-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.63-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Studio Portfolio. All rights reserved.</p>
+    <p>Students: Baldejo, AJ &amp; Barcelona, LG</p>
+  </footer>
+
+  <!--para di makalimut asa: Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close Preview">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="">
+      <h3 id="lightboxTitle"></h3>
+      <p id="lightboxArtist"></p>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>

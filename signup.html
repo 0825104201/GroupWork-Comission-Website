@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="loginsignup.css">
+</head>
+
+<body class="signup-page">
+  <div class="split-container">
+    <div class="left-panel dark-panel">
+      <div class="form-wrapper">
+        <h1 class="page-title light-text glow-text">Sign up</h1>
+
+        <form id="signupForm" action="#" method="POST" class="auth-form">
+          <div class="input-group">
+            <input type="text" id="signupName" placeholder="Full Name" class="pill-input dark-input" required>
+          </div>
+
+          <div class="input-group">
+            <input type="email" id="signupEmail" placeholder="Email" class="pill-input dark-input" required>
+          </div>
+
+          <div class="input-group">
+            <input type="password" id="signupPassword" placeholder="Password" class="pill-input dark-input" required>
+          </div>
+
+          <div class="input-group">
+            <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" class="pill-input dark-input" required>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="right-panel light-panel signup-right-bg">
+      <div class="overlay-card">
+        <button type="submit" form="signupForm" class="btn-primary wide-btn">Sign up</button>
+
+        <div class="login-redirect">
+          <a href="login.html" class="underline-link">Already have an account?</a>
+          <a href="login.html" class="bold-link">Log in</a>
+        </div>
+
+        <div class="divider-text">or</div>
+
+        <div class="social-buttons">
+          <button type="button" class="btn-social" id="googleSignup">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/>
+            </svg>
+            <span>Sign up with Google</span>
+          </button>
+
+          <button type="button" class="btn-social" id="facebookSignup">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/>
+            </svg>
+            <span>Sign up with Facebook</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>
